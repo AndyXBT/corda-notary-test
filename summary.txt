@@ -1,0 +1,67 @@
+== 1. Transactions
+issue                                                              COMPLETED
+transfer (spends the issued state)                                 COMPLETED
+second spend of the same input                                     FAILED
+  error returned                                                   Unable to notarize transaction SHA-256D:2D20250F08109352CDBFD96ACD9E37FB91BCB833455BB14ABD78613554A257E2 Input State Conflict(s): [UniquenessCheckStateDetailsImpl(stateRef=SHA-256D:DE6A03C92F213A08E2AF14B2BE705688C1EFCDF415A5307661BF888F4F05D07A:0, consumingTxId=null)]
+control: recipient reads borrower / amount / memo                  True
+
+== 2. What the notary flow could access (accessor results)
+  id=SHA-256D:DE6A03C92F213A08E2AF14B2BE705688C1EFCDF415A5307661BF888F4F05D07A
+  notary=CN=NotaryService, O=Notary, L=London, C=GB
+  timeWindow=infinity to 2026-12-25T01:29:37.015144532Z
+  inputs=Audit size=0 values=[]
+  references=Audit size=0 values=[]
+  outputs=SizeOnly size=1
+  commands=FilteredDataRemovedImpl
+  signatories=FilteredDataRemovedImpl
+
+  id=SHA-256D:4F5406FA7EA9DFBFC542C570D27FE70C66513A176B8495D4DB1F45C47EBCA2EA
+  notary=CN=NotaryService, O=Notary, L=London, C=GB
+  timeWindow=infinity to 2026-12-25T01:29:55.460729064Z
+  inputs=Audit size=1 values=[SHA-256D:DE6A03C92F213A08E2AF14B2BE705688C1EFCDF415A5307661BF888F4F05D07A:0]
+  references=Audit size=0 values=[]
+  outputs=SizeOnly size=1
+  commands=FilteredDataRemovedImpl
+  signatories=FilteredDataRemovedImpl
+
+  id=SHA-256D:2D20250F08109352CDBFD96ACD9E37FB91BCB833455BB14ABD78613554A257E2
+  notary=CN=NotaryService, O=Notary, L=London, C=GB
+  timeWindow=infinity to 2026-12-25T01:30:01.352125590Z
+  inputs=Audit size=1 values=[SHA-256D:DE6A03C92F213A08E2AF14B2BE705688C1EFCDF415A5307661BF888F4F05D07A:0]
+  references=Audit size=0 values=[]
+  outputs=SizeOnly size=1
+  commands=FilteredDataRemovedImpl
+  signatories=FilteredDataRemovedImpl
+
+== 3. Byte search: payload sent to the notary (transfer) vs control
+  payload size 5139 bytes, control size 6812 bytes
+  unpacked layers: payload 6, control 12
+  value                                    notary payload   control
+  borrower                                 not found        FOUND
+  memo at transfer                         not found        FOUND
+  amount (8-byte integer)                  not found        FOUND
+  command class name                       not found        FOUND
+  state class name                         not found        FOUND
+  contract class name                      not found        not found
+  alice ledger public key                  not found        FOUND
+  alice ledger key id (SHA-256)            not found        not found
+  alice member name                        not found        not found
+  bob ledger public key                    not found        FOUND
+  bob ledger key id (SHA-256)              not found        not found
+  bob member name                          not found        not found
+  contract CPK name (loan-contracts)       FOUND            FOUND
+  workflow CPK name (loan-workflows)       not found        not found
+  spent transaction id (notary control)    FOUND            FOUND
+  values found in ANY of the 3 notary payloads (issue, transfer, second spend):
+    contract CPK name (loan-contracts), spent transaction id (notary control)
+
+== 4. Database search, per virtual node schema (text and hex)
+  alice   vnode_crypto_8c7ec9629934 (5 rows)                       alice ledger public key, alice ledger key id (SHA-256)
+  alice   vnode_uniq_8c7ec9629934 (4 rows)                         no marker found
+  alice   vnode_vault_8c7ec9629934 (57 rows)                       borrower, memo at issue, memo at transfer, amount (8-byte integer), command class name, state class name, alice ledger public key, alice ledger key id (SHA-256), bob ledger public key, bob ledger key id (SHA-256), contract CPK name (loan-contracts), spent transaction id (notary control)
+  bob     vnode_crypto_71343f5103ab (5 rows)                       bob ledger public key, bob ledger key id (SHA-256)
+  bob     vnode_uniq_71343f5103ab (4 rows)                         no marker found
+  bob     vnode_vault_71343f5103ab (57 rows)                       borrower, memo at issue, memo at transfer, amount (8-byte integer), command class name, state class name, alice ledger public key, alice ledger key id (SHA-256), bob ledger public key, bob ledger key id (SHA-256), contract CPK name (loan-contracts), spent transaction id (notary control)
+  notary  vnode_crypto_48ba83feda37 (7 rows)                       no marker found
+  notary  vnode_uniq_48ba83feda37 (10 rows)                        alice member name, spent transaction id (notary control)
+  notary  vnode_vault_48ba83feda37 (10 rows)                       no marker found
