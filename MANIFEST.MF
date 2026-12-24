@@ -1,0 +1,15 @@
+Bundle-ManifestVersion: 2
+Bundle-SymbolicName: local.postgresql.shim
+Bundle-Version: 42.7.2
+Bundle-Activator: PgActivator
+Export-Package: org.postgresql;version="42.7.2",org.postgresql.ds;vers
+ ion="42.7.2",org.postgresql.util;version="42.7.2"
+DynamicImport-Package: *
+Import-Package: javax.security.sasl,org.osgi.framework,org.osgi.servic
+ e.jdbc,javax.sql,javax.naming,javax.naming.spi,javax.management,javax
+ .net,javax.net.ssl,javax.crypto,javax.crypto.spec,javax.security.auth
+ ,javax.security.auth.callback,javax.security.auth.login,javax.securit
+ y.auth.x500,javax.security.auth.kerberos,javax.transaction.xa,javax.x
+ ml.parsers,javax.xml.stream,javax.xml.transform,javax.xml.transform.d
+ om,javax.xml.transform.sax,javax.xml.transform.stax,javax.xml.transfo
+ rm.stream,org.ietf.jgss,org.w3c.dom,org.xml.sax
