@@ -1,0 +1,6 @@
+corda-runtime-os c3b8c8bf87c3a8d41545eb5e6c961f26a636ce11
+openjdk version "17.0.21.1" 2026-11-17
+16.16 (Ubuntu 16.16-0ubuntu0.24.04.1)
+34607be9a917c29328e9c9713b3f7230dd2c35f9073ddbef9171e62d1ccae311  corda-combined-worker-5.2.2.0.jar
+131fa2f06bb2f5f0aafbebf38033911caa7b5505f50510ee015754645bd687c2  corda-cli-installer-5.2.2.0.zip
+6e43c5569ad067492d04d92c28cdf8095673699d81ce460bd7270443297e8fd7  kotlin-compiler-1.8.21.zip
